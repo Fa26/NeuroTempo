@@ -8,14 +8,16 @@ export default function TrackList({ tracks, loading, error }: Props) {
   const audioRef = useRef<HTMLAudioElement>(null)
   const [playingId, setPlayingId] = useState<number | null>(null)
   const { favorites, toggleFavorite } = useSessionStore()
+const setMusicOn = useSessionStore((s) => s.setMusicOn)
 
   const play = (t: Track) => {
     const audio = audioRef.current
     if (!audio) return
-    if (playingId === t.id) { audio.pause(); setPlayingId(null); return }
-    audio.src = t.previewUrl
-    audio.play()
-    setPlayingId(t.id)
+ if (playingId === t.id) { audio.pause(); setPlayingId(null); setMusicOn(false); return }
+audio.src = t.previewUrl
+audio.play()
+setPlayingId(t.id)
+setMusicOn(true)
   }
 
   if (loading) return <p className="text-slate-400">Buscando música…</p>
@@ -24,7 +26,7 @@ export default function TrackList({ tracks, loading, error }: Props) {
 
   return (
     <>
-      <audio ref={audioRef} onEnded={() => setPlayingId(null)} />
+<audio ref={audioRef} onEnded={() => { setPlayingId(null); setMusicOn(false) }} />
       <ul className="grid gap-3 sm:grid-cols-2">
         {tracks.map((t) => {
           const fav = favorites.some((f) => f.id === t.id)

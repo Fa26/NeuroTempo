@@ -6,8 +6,12 @@ interface SessionStore {
   activeState: BrainStateId
   volume: number
   favorites: Track[]
+  musicOn: boolean
+  pulseOn: boolean
   setActiveState: (id: BrainStateId) => void
   setVolume: (v: number) => void
+  setMusicOn: (v: boolean) => void
+  setPulseOn: (v: boolean) => void
   toggleFavorite: (track: Track) => void
 }
 
@@ -17,8 +21,12 @@ export const useSessionStore = create<SessionStore>()(
       activeState: 'alpha',
       volume: 0.15,
       favorites: [],
+      musicOn: false,
+      pulseOn: false,
       setActiveState: (activeState) => set({ activeState }),
       setVolume: (volume) => set({ volume }),
+      setMusicOn: (musicOn) => set({ musicOn }),
+      setPulseOn: (pulseOn) => set({ pulseOn }),
       toggleFavorite: (track) =>
         set((s) => ({
           favorites: s.favorites.some((t) => t.id === track.id)
@@ -26,6 +34,9 @@ export const useSessionStore = create<SessionStore>()(
             : [...s.favorites, track]
         }))
     }),
-    { name: 'neurotempo-session' }
+    {
+      name: 'neurotempo-session',
+      partialize: (s) => ({ activeState: s.activeState, volume: s.volume, favorites: s.favorites })
+    }
   )
 )

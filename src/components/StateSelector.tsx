@@ -4,7 +4,7 @@ import { useSessionStore } from '../store/useSessionStore'
 export default function StateSelector() {
   const { activeState, setActiveState } = useSessionStore()
   return (
-    <div role="radiogroup" aria-label="Estado cerebral" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <div role="radiogroup" aria-label="Estado cerebral" className="grid grid-cols-2 gap-2 md:w-60 md:shrink-0">
       {BRAIN_STATES.map((s) => {
         const active = s.id === activeState
         return (
